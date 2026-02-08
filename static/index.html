@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAN Listener</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>LAN Listener v1.3</h1>
+            <p>Send data to your PC</p>
+        </header>
+
+        <main>
+            <!-- Tabs Navigation -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('file-tab')">File</button>
+                <button class="tab-btn" onclick="showTab('text-tab')">Text</button>
+                <button class="tab-btn" onclick="showTab('link-tab')">Link</button>
+                <button class="tab-btn" onclick="showTab('shared-tab')">Shared</button>
+            </div>
+
+            <!-- File Upload Section -->
+            <section id="file-tab" class="tab-content active">
+                <div class="card">
+                    <h2>Send File</h2>
+                    <div class="drop-zone" id="drop-zone">
+                        <p>Drag & Drop or Tap to Select</p>
+                        <input type="file" id="file-input" hidden>
+                    </div>
+                    <div id="file-info" class="hidden">
+                        <p id="file-name"></p>
+                        <button id="upload-btn" class="primary-btn">Send File</button>
+                    </div>
+                    <div class="progress-container hidden" id="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Text Section -->
+            <section id="text-tab" class="tab-content">
+                <div class="card">
+                    <h2>Send Text</h2>
+                    <textarea id="text-input" placeholder="Type message here..."></textarea>
+                    <button class="primary-btn" onclick="sendText()">Send Text</button>
+                </div>
+            </section>
+
+            <!-- Link Section -->
+            <section id="link-tab" class="tab-content">
+                <div class="card">
+                    <h2>Open Link</h2>
+                    <input type="url" id="link-input" placeholder="https://example.com">
+                    <button class="primary-btn" onclick="sendLink()">Open Link</button>
+                </div>
+            </section>
+
+            <!-- Shared Files Section -->
+            <section id="shared-tab" class="tab-content">
+                <div class="card">
+                    <h2>Shared Files</h2>
+                    <div id="file-list" class="file-list">
+                        <p>Loading...</p>
+                    </div>
+                    <button class="primary-btn" onclick="loadFiles()" style="margin-top: 10px;">Refresh</button>
+                </div>
+            </section>
+        </main>
+
+        <div id="toast" class="toast hidden">Message Sent!</div>
+    </div>
+    <script src="script.js?v=4"></script>
+</body>
+
+</html>
